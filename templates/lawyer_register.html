@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lawyer Registration | VYORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .lawyer-form {
+            width: 90%;
+            max-width: 450px;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lawyer-form input,
+        .lawyer-form select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 7px;
+            background: rgba(0, 25, 45, 0.8);
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .lawyer-form select option {
+            background: #071426;
+            color: white;
+        }
+
+        .registration-note {
+            color: #00e5ff;
+            font-size: 13px;
+            margin: 15px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+             alt="VYORA Logo"
+             class="nav-logo">
+    </div>
+
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
+<section class="hero">
+
+    <h2>LAWYER REGISTRATION</h2>
+
+    <p>Register to access legal assistance opportunities.</p>
+
+    <form action="{{ url_for('lawyer_register') }}"
+          method="POST"
+          class="lawyer-form">
+
+        <input type="text"
+               name="username"
+               placeholder="Full Name"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Create Password (Minimum 8 characters)"
+               minlength="8"
+               required>
+
+        <input type="text"
+               name="bar_council_number"
+               placeholder="Bar Council Registration Number"
+               required>
+
+        <select name="specialisation" required>
+
+            <option value="">Select Specialisation</option>
+
+            <option value="Cyber Law">Cyber Law</option>
+
+            <option value="Criminal Law">Criminal Law</option>
+
+            <option value="Digital Forensics">Digital Forensics</option>
+
+            <option value="Information Technology Law">
+                Information Technology Law
+            </option>
+
+            <option value="Other">Other</option>
+
+        </select>
+
+        <button type="submit" class="btn">
+            REGISTER AS LAWYER
+        </button>
+
+    </form>
+
+    <p class="registration-note">
+        Your account requires admin verification before accessing cases.
+    </p>
+
+    <p>
+        Already registered?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>

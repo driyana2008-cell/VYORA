@@ -223,7 +223,7 @@
 
                 <h2>
                     {{ users
-                    |selectattr('role', 'equalto', 'victim')
+                    |selectattr('role', 'in', ['victim', 'lawyer'])
                     |selectattr('is_verified', 'equalto', false)
                     |list|length }}
                 </h2>
@@ -258,7 +258,9 @@
                     <tr>
 
                         <td>{{ user.id }}</td>
+
                         <td>{{ user.username }}</td>
+
                         <td>{{ user.email }}</td>
 
                         <td>
@@ -287,14 +289,14 @@
 
                         <td>
 
-                            {% if user.role == "victim" and not user.is_verified %}
+                            {% if user.role in ['victim', 'lawyer'] and not user.is_verified %}
 
                                 <form method="POST"
                                       action="{{ url_for('verify_user', user_id=user.id) }}"
-                                      onsubmit="return confirm('Verify this user?');">
+                                      onsubmit="return confirm('Verify this {{ user.role }} account?');">
 
                                     <button type="submit" class="verify-btn">
-                                        VERIFY USER
+                                        VERIFY {{ user.role|upper }}
                                     </button>
 
                                 </form>
@@ -358,8 +360,11 @@
                     <tr>
 
                         <td>#{{ incident.id }}</td>
+
                         <td>{{ incident.user_id }}</td>
+
                         <td>{{ incident.title }}</td>
+
                         <td>{{ incident.category }}</td>
 
                         <td>

@@ -8,6 +8,108 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .portal-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 55px auto;
+            text-align: center;
+        }
+
+        .portal-section h2 {
+            color: #00e5ff;
+            margin-bottom: 12px;
+        }
+
+        .portal-description {
+            color: #b8c7d9;
+            margin-bottom: 30px;
+        }
+
+        .portal-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .portal-card {
+            padding: 30px 22px;
+            background: rgba(0, 20, 40, 0.75);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-9px);
+            border-color: #00e5ff;
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.2);
+        }
+
+        .portal-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .portal-card h3 {
+            color: #00e5ff;
+            margin-bottom: 14px;
+        }
+
+        .portal-card p {
+            color: #c4d1df;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 70px;
+        }
+
+        .portal-card .btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .portal-note {
+            margin-top: 18px;
+            color: #ffd166;
+            font-size: 12px;
+        }
+
+        .admin-card {
+            border-color: rgba(180, 130, 255, 0.4);
+        }
+
+        .admin-card h3 {
+            color: #bd9cff;
+        }
+
+        .admin-card:hover {
+            border-color: #bd9cff;
+            box-shadow: 0 0 22px rgba(189, 156, 255, 0.2);
+        }
+
+        .portal-card .admin-btn {
+            border-color: #bd9cff;
+        }
+
+        .portal-card .admin-btn:hover {
+            background: #bd9cff;
+            color: #07101f;
+        }
+
+        @media (max-width: 800px) {
+            .portal-container {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-card p {
+                min-height: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -29,7 +131,6 @@
             <a href="{{ url_for('logout') }}">Logout</a>
         {% else %}
             <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
         {% endif %}
     </div>
 </nav>
@@ -56,17 +157,137 @@
         through a secure digital ecosystem.
     </p>
 
-    <div class="buttons">
-        <a href="{{ url_for('report_incident') }}" class="btn">
-            Report an Incident
-        </a>
+    {% if session.get("user_id") %}
 
-        <a href="{{ url_for('my_cases') }}" class="btn">
-            Track Your Case
-        </a>
+        <div class="buttons">
+
+            {% if session.get("role") == "victim" %}
+
+                <a href="{{ url_for('report_incident') }}" class="btn">
+                    Report an Incident
+                </a>
+
+                <a href="{{ url_for('my_cases') }}" class="btn">
+                    Track Your Case
+                </a>
+
+            {% elif session.get("role") == "lawyer" %}
+
+                <a href="{{ url_for('lawyer_dashboard') }}" class="btn">
+                    Lawyer Portal
+                </a>
+
+            {% elif session.get("role") == "admin" %}
+
+                <a href="{{ url_for('admin_dashboard') }}" class="btn">
+                    Admin Dashboard
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% else %}
+
+        <div class="buttons">
+            <a href="{{ url_for('login') }}" class="btn">
+                Login to VYORA
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- USER PORTALS -->
+
+<section class="portal-section">
+
+    <h2>CHOOSE YOUR PORTAL</h2>
+
+    <p class="portal-description">
+        Select the portal that matches your role in the digital
+        evidence and case management system.
+    </p>
+
+    <div class="portal-container">
+
+        <!-- VICTIM PORTAL -->
+
+        <div class="portal-card">
+
+            <div class="portal-icon">🛡️</div>
+
+            <h3>VICTIM PORTAL</h3>
+
+            <p>
+                Report cybercrime incidents, upload digital evidence
+                and monitor your case progress securely.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="btn">
+                Register as Victim
+            </a>
+
+            <p class="portal-note">
+                Already registered? <a href="{{ url_for('login') }}">Login</a>
+            </p>
+
+        </div>
+
+
+        <!-- LAWYER PORTAL -->
+
+        <div class="portal-card">
+
+            <div class="portal-icon">⚖️</div>
+
+            <h3>LAWYER PORTAL</h3>
+
+            <p>
+                Register as a legal professional, access available
+                cases after verification and accept cases.
+            </p>
+
+            <a href="{{ url_for('lawyer_register') }}" class="btn">
+                Register as Lawyer
+            </a>
+
+            <p class="portal-note">
+                Admin verification is required before access.
+            </p>
+
+        </div>
+
+
+        <!-- ADMIN PORTAL -->
+
+        <div class="portal-card admin-card">
+
+            <div class="portal-icon">🔐</div>
+
+            <h3>ADMIN PORTAL</h3>
+
+            <p>
+                Manage user verification, monitor reported cases
+                and maintain platform administration.
+            </p>
+
+            <a href="{{ url_for('login') }}" class="btn admin-btn">
+                Admin Login
+            </a>
+
+            <p class="portal-note">
+                Restricted access. No public registration.
+            </p>
+
+        </div>
+
     </div>
 
 </section>
+
 
 <footer>
     © 2026 VYORA | Smart Digital Evidence Management System
