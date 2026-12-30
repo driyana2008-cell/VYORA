@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Evidence | VYORA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+             alt="VYORA Logo"
+             class="nav-logo">
+    </div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('my_cases') }}">My Cases</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h2>DIGITAL EVIDENCE UPLOAD</h2>
+
+    <p>Preserve and organise your supporting digital evidence.</p>
+
+    <form action="{{ url_for('upload_evidence') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="register-form">
+
+        <label for="incident_id">Select Related Case</label>
+
+        <select name="incident_id" id="incident_id" required>
+            <option value="">Choose your case</option>
+
+            {% for incident in incidents %}
+                <option value="{{ incident.id }}">
+                    CASE #{{ incident.id }} - {{ incident.title }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label for="evidence_file">Choose Evidence File</label>
+
+        <input
+            type="file"
+            name="evidence_file"
+            id="evidence_file"
+            accept=".png,.jpg,.jpeg,.pdf,.txt"
+            required
+        >
+
+        <p class="upload-note">
+            Supported formats: PNG, JPG, PDF, TXT. Maximum size: 10 MB.
+        </p>
+
+        <button type="submit" class="btn">
+            UPLOAD EVIDENCE
+        </button>
+
+    </form>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>

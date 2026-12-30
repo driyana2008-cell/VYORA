@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evidence Activity | VYORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .activity-container {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+            text-align: left;
+        }
+
+        .activity-card {
+            padding: 22px;
+            margin: 18px 0;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-left: 4px solid #00e5ff;
+            border-radius: 10px;
+            background: rgba(0, 25, 45, 0.75);
+        }
+
+        .activity-card h3 {
+            color: #00e5ff;
+            margin-bottom: 15px;
+        }
+
+        .activity-card p {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-time {
+            display: block;
+            margin-top: 18px;
+            padding: 12px;
+            color: #00ffb3;
+            background: rgba(0, 255, 179, 0.07);
+            border: 1px solid rgba(0, 255, 179, 0.2);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-time span {
+            color: #ffffff;
+            margin-left: 5px;
+        }
+
+        .activity-empty {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+
+        .activity-heading {
+            margin-top: 35px;
+            color: #00e5ff;
+            text-align: center;
+        }
+
+        .activity-label {
+            color: #aaa;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        .timeline-line {
+            border-left: 2px solid rgba(0, 229, 255, 0.3);
+            padding-left: 15px;
+            margin-left: 5px;
+        }
+
+        .chain-button {
+            display: block;
+            width: fit-content;
+            margin: 25px auto;
+            padding: 14px 25px;
+            color: #001b2e;
+            background: #00e5ff;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .chain-button:hover {
+            background: #00ffb3;
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+        }
+
+        .hash-box {
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 6px;
+            color: #00ffb3;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .flash-message {
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid #00ffb3;
+            border-radius: 7px;
+            color: #00ffb3;
+            background: rgba(0, 255, 179, 0.08);
+            text-align: center;
+        }
+
+        @media(max-width: 480px) {
+            .activity-container {
+                width: 95%;
+            }
+
+            .activity-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+             alt="VYORA Logo"
+             class="nav-logo">
+    </div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('my_cases') }}">My Cases</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h2>EVIDENCE ACTIVITY HISTORY</h2>
+
+    <p>Digital Evidence Chain of Custody</p>
+
+    <div class="activity-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="activity-card">
+
+            <h3>EVIDENCE DETAILS</h3>
+
+            <p>
+                <strong>Filename:</strong>
+                {{ evidence.original_filename }}
+            </p>
+
+            <p>
+                <strong>Evidence ID:</strong>
+                {{ evidence.id }}
+            </p>
+
+            <p>
+                <strong>Uploaded Date:</strong>
+                {{ evidence.uploaded_at.strftime('%d-%m-%Y') }}
+            </p>
+
+            <p>
+                <strong>Original SHA-256:</strong>
+            </p>
+
+            <div class="hash-box">
+                {{ evidence.file_hash }}
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('verify_chain', evidence_id=evidence.id) }}"
+           class="chain-button">
+            VERIFY CHAIN OF CUSTODY
+        </a>
+
+        <h2 class="activity-heading">
+            ACTIVITY TIMELINE
+        </h2>
+
+        {% if activities %}
+
+            <div class="timeline-line">
+
+                {% for activity in activities %}
+
+                    <div class="activity-card">
+
+                        <h3>{{ activity.action }}</h3>
+
+                        <p>
+                            <span class="activity-label">Activity ID</span>
+                            <br>
+                            {{ activity.id }}
+                        </p>
+
+                        <p>
+                            <span class="activity-label">Responsible User ID</span>
+                            <br>
+                            {{ activity.user_id }}
+                        </p>
+
+                        <p>
+                            <span class="activity-label">Responsible Username</span>
+                            <br>
+                            {{ activity.actor_username or 'Not available' }}
+                        </p>
+
+                        <p>
+                            <span class="activity-label">Activity Details</span>
+                            <br>
+                            {{ activity.details }}
+                        </p>
+
+                        <div class="activity-time">
+
+                            DATE:
+                            <span>
+                                {{ activity.timestamp.strftime('%d-%m-%Y') }}
+                            </span>
+
+                            <br><br>
+
+                            TIME:
+                            <span>
+                                {{ activity.timestamp.strftime('%I:%M:%S %p') }}
+                            </span>
+
+                        </div>
+
+                        <p>
+                            <span class="activity-label">
+                                Previous Record Hash
+                            </span>
+                        </p>
+
+                        <div class="hash-box">
+                            {{ activity.previous_hash or 'Historical record - no chain hash' }}
+                        </div>
+
+                        <p>
+                            <span class="activity-label">
+                                Current Record Hash
+                            </span>
+                        </p>
+
+                        <div class="hash-box">
+                            {{ activity.record_hash or 'Historical record - no chain hash' }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="activity-card activity-empty">
+
+                <h3>NO ACTIVITY FOUND</h3>
+
+                <p>
+                    No activity records are available for this evidence.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('my_cases') }}"
+           class="btn back-button">
+            BACK TO MY CASES
+        </a>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>

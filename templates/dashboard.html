@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | VYORA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+             alt="VYORA Logo"
+             class="nav-logo">
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h2>WELCOME TO VYORA</h2>
+
+    <p>
+        Hello, {{ session.get("username") }}.
+        Your digital evidence workspace is ready.
+    </p>
+
+    <h3>YOUR DASHBOARD</h3>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>01</h3>
+            <h2>REPORT INCIDENT</h2>
+
+            <p>
+                Report a cybercrime incident and record
+                important details about what happened.
+            </p>
+
+            <a href="{{ url_for('report_incident') }}" class="btn">
+                REPORT NOW
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>02</h3>
+            <h2>MY CASES</h2>
+
+            <p>
+                View your reported incidents and
+                keep track of your case information.
+            </p>
+
+            <a href="{{ url_for('my_cases') }}" class="btn">
+                VIEW CASES
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>03</h3>
+            <h2>DIGITAL EVIDENCE</h2>
+
+            <p>
+                Upload, download and verify your
+                digital evidence files.
+            </p>
+
+            <a href="{{ url_for('upload_evidence') }}" class="btn">
+                MANAGE EVIDENCE
+            </a>
+        </div>
+
+    </div>
+
+    <p style="margin-top: 35px;">
+        VYORA | Digital Evidence Management System
+    </p>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>

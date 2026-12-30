@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident | VYORA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+             alt="VYORA Logo"
+             class="nav-logo">
+    </div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h2>REPORT A CYBERCRIME</h2>
+
+    <p>Provide the incident details below to create a digital case record.</p>
+
+    <form action="{{ url_for('report_incident') }}" method="POST" class="register-form">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Incident Title"
+            maxlength="150"
+            required
+        >
+
+        <select name="category" required>
+            <option value="">Select Crime Category</option>
+            <option value="UPI / Payment Fraud">UPI / Payment Fraud</option>
+            <option value="Phishing Attack">Phishing Attack</option>
+            <option value="Social Media Harassment">Social Media Harassment</option>
+            <option value="Identity Theft">Identity Theft</option>
+            <option value="Online Shopping Fraud">Online Shopping Fraud</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <textarea
+            name="description"
+            placeholder="Describe what happened..."
+            rows="6"
+            required
+        ></textarea>
+
+        <label for="incident_date">Date of Incident</label>
+
+        <input
+            type="date"
+            name="incident_date"
+            id="incident_date"
+            required
+        >
+
+        <button type="submit" class="btn">SUBMIT INCIDENT</button>
+
+    </form>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>

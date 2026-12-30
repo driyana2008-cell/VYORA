@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cases | VYORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .case-card {
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 950px;
+            text-align: left;
+        }
+
+        .case-status {
+            display: inline-block;
+            padding: 10px 16px;
+            margin-top: 10px;
+            border: 1px solid #00ffb3;
+            border-radius: 20px;
+            color: #00ffb3;
+            background: rgba(0, 255, 179, 0.08);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .case-progress {
+            margin: 22px 0;
+            padding: 18px;
+            background: rgba(0, 229, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .progress-line {
+            height: 7px;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 7px;
+            background: #00e5ff;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .evidence-section {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(0, 20, 40, 0.5);
+        }
+
+        .evidence-item {
+            margin-top: 15px;
+            padding: 18px;
+            border-left: 3px solid #00e5ff;
+            background: rgba(0, 229, 255, 0.05);
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .hash-value {
+            font-size: 12px;
+            color: #00e5ff;
+            word-break: break-all;
+        }
+
+        .evidence-empty {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .evidence-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .evidence-actions .btn {
+            display: inline-block;
+            margin: 0;
+            padding: 11px 18px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .flash-message {
+            width: 85%;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .flash-message.success {
+            color: #00ffb3;
+            background: rgba(0, 255, 179, 0.10);
+            border: 1px solid #00ffb3;
+        }
+
+        .flash-message.error,
+        .flash-message.danger {
+            color: #ff6b6b;
+            background: rgba(255, 70, 70, 0.10);
+            border: 1px solid #ff6b6b;
+        }
+
+        .flash-message.warning {
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.10);
+            border: 1px solid #ffd166;
+        }
+
+        .flash-message.info {
+            color: #00e5ff;
+            background: rgba(0, 229, 255, 0.10);
+            border: 1px solid #00e5ff;
+        }
+
+        @media (max-width: 480px) {
+            .evidence-actions {
+                flex-direction: column;
+            }
+
+            .evidence-actions .btn {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <nav>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+                 alt="VYORA Logo"
+                 class="nav-logo">
+        </div>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <h2>MY CASES</h2>
+
+        <p>Monitor your reported cybercrime incidents.</p>
+
+        <div class="cases-container">
+
+            {% if incidents %}
+
+                {% for incident in incidents %}
+
+                    <div class="case-card">
+
+                        <h3>CASE #{{ incident.id }}</h3>
+
+                        <h2>{{ incident.title }}</h2>
+
+                        <p>
+                            <strong>Category:</strong>
+                            {{ incident.category }}
+                        </p>
+
+                        <p>
+                            <strong>Incident Date:</strong>
+                            {{ incident.incident_date.strftime('%d-%m-%Y') }}
+                        </p>
+
+                        <p>
+                            <strong>Date Reported:</strong>
+                            {{ incident.created_at.strftime('%d-%m-%Y') }}
+                        </p>
+
+                        <div class="case-status">
+                            STATUS: {{ incident.status | upper }}
+                        </div>
+
+                        {% set progress = {
+                            'Submitted': 25,
+                            'Under Review': 50,
+                            'Investigation in Progress': 75,
+                            'Resolved': 100
+                        } %}
+
+                        <div class="case-progress">
+
+                            <strong>CASE PROGRESS</strong>
+
+                            <p>
+                                {% if incident.status == "Submitted" %}
+                                    Your incident has been submitted.
+                                {% elif incident.status == "Under Review" %}
+                                    Your incident is currently under review.
+                                {% elif incident.status == "Investigation in Progress" %}
+                                    Investigation is currently in progress.
+                                {% elif incident.status == "Resolved" %}
+                                    Your case has been marked as resolved.
+                                {% else %}
+                                    Your case status is being updated.
+                                {% endif %}
+                            </p>
+
+                            <div class="progress-line">
+                                <div class="progress-fill"
+                                     style="width: {{ progress.get(incident.status, 0) }}%;">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="evidence-section">
+
+                            <h3>DIGITAL EVIDENCE</h3>
+
+                            {% set case_evidence = evidences | selectattr('incident_id', 'equalto', incident.id) | list %}
+
+                            {% if case_evidence %}
+
+                                {% for evidence in case_evidence %}
+
+                                    <div class="evidence-item">
+
+                                        <p>
+                                            <strong>File:</strong>
+                                            {{ evidence.original_filename }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Evidence ID:</strong>
+                                            {{ evidence.id }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Uploaded:</strong>
+                                            {{ evidence.uploaded_at.strftime('%d-%m-%Y %H:%M') }}
+                                        </p>
+
+                                        <p><strong>SHA-256:</strong></p>
+
+                                        <p class="hash-value">
+                                            {{ evidence.file_hash }}
+                                        </p>
+
+                                        <div class="evidence-actions">
+
+                                            <a href="{{ url_for('download_evidence', evidence_id=evidence.id) }}"
+                                               class="btn">
+                                                DOWNLOAD EVIDENCE
+                                            </a>
+
+                                            <a href="{{ url_for('verify_evidence', evidence_id=evidence.id) }}"
+                                               class="btn">
+                                                VERIFY INTEGRITY
+                                            </a>
+
+                                            <a href="{{ url_for('evidence_activity', evidence_id=evidence.id) }}"
+                                               class="btn">
+                                                ACTIVITY HISTORY
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <p class="evidence-empty">
+                                    No evidence uploaded for this case.
+                                </p>
+
+                            {% endif %}
+
+                            <br>
+
+                            <a href="{{ url_for('upload_evidence') }}"
+                               class="btn">
+                                ADD MORE EVIDENCE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="case-card">
+
+                    <h2>NO CASES FOUND</h2>
+
+                    <p>You haven't submitted any incidents yet.</p>
+
+                    <a href="{{ url_for('report_incident') }}"
+                       class="btn">
+                        REPORT AN INCIDENT
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>

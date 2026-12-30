@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VYORA | Digital Evidence Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/vyora-logo.png') }}"
+             alt="VYORA Logo"
+             class="nav-logo">
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+
+        {% if session.get("user_id") %}
+            <span>Welcome, {{ session.get("username") }}</span>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<section class="hero">
+
+    <h1>VYORA</h1>
+
+    <h2>TRUTH. PROTECTED. CONNECTED.</h2>
+
+    <p>
+        A smarter digital evidence and case management platform
+        designed to connect victims, investigators and legal professionals
+        through a secure digital ecosystem.
+    </p>
+
+    <div class="buttons">
+        <a href="{{ url_for('report_incident') }}" class="btn">
+            Report an Incident
+        </a>
+
+        <a href="{{ url_for('my_cases') }}" class="btn">
+            Track Your Case
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 VYORA | Smart Digital Evidence Management System
+</footer>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+
+</body>
+</html>
