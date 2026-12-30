@@ -84,25 +84,12 @@
             margin-left: 5px;
         }
 
+        /* Chain of Custody Button */
         .chain-button {
             display: block;
             width: fit-content;
             margin: 25px auto;
-            padding: 14px 25px;
-            color: #001b2e;
-            background: #00e5ff;
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: 0.3s ease;
             text-align: center;
-        }
-
-        .chain-button:hover {
-            background: #00ffb3;
-            transform: translateY(-3px);
-            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
         }
 
         .hash-box {
@@ -200,8 +187,10 @@
 
         </div>
 
+        <!-- Chain of Custody Verification Button -->
+
         <a href="{{ url_for('verify_chain', evidence_id=evidence.id) }}"
-           class="chain-button">
+           class="btn chain-button">
             VERIFY CHAIN OF CUSTODY
         </a>
 
